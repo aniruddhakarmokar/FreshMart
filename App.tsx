@@ -186,7 +186,10 @@ const App: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <div className="w-12 h-12 border-4 border-green-200 border-t-green-600 rounded-full animate-spin"></div>
+        <div className="flex flex-col items-center space-y-4">
+          <div className="w-12 h-12 border-4 border-green-200 border-t-green-600 rounded-full animate-spin"></div>
+          <span className="text-slate-500 font-medium animate-pulse">Loading FreshMart...</span>
+        </div>
       </div>
     );
   }
@@ -199,21 +202,23 @@ const App: React.FC = () => {
 
     if (currentUser.role === UserRole.MERCHANT) {
       return (
-        <div className="flex h-screen overflow-hidden">
+        <div className="flex h-screen overflow-hidden bg-slate-50">
           <Sidebar activeView={view} setView={setView} role={UserRole.MERCHANT} onLogout={handleLogout} />
-          <main className="flex-1 overflow-y-auto custom-scrollbar p-8">
-            {view === 'DASHBOARD' && <MerchantDashboard orders={orders} products={products} />}
-            {view === 'INVENTORY' && <MerchantInventory products={products} onUpdateProduct={updateProduct} />}
-            {view === 'ORDERS' && <MerchantOrders orders={orders} onUpdateStatus={updateOrderStatus} />}
-            {view === 'CUSTOMERS' && <MerchantCustomers />}
-            {view === 'ANALYTICS' && <MerchantAnalytics orders={orders} products={products} />}
+          <main className="flex-1 overflow-y-auto custom-scrollbar">
+            <div className="max-w-7xl mx-auto p-4 md:p-8">
+              {view === 'DASHBOARD' && <MerchantDashboard orders={orders} products={products} />}
+              {view === 'INVENTORY' && <MerchantInventory products={products} onUpdateProduct={updateProduct} />}
+              {view === 'ORDERS' && <MerchantOrders orders={orders} onUpdateStatus={updateOrderStatus} />}
+              {view === 'CUSTOMERS' && <MerchantCustomers />}
+              {view === 'ANALYTICS' && <MerchantAnalytics orders={orders} products={products} />}
+            </div>
           </main>
         </div>
       );
     }
 
     return (
-      <div className="min-h-screen pb-20">
+      <div className="min-h-screen pb-20 bg-slate-50">
         <Navbar cartCount={cart.length} setView={setView} activeView={view} onLogout={handleLogout} />
         <div className="max-w-7xl mx-auto px-4 py-8">
           {view === 'PRODUCTS' && <CustomerShop products={products} onAddToCart={addToCart} cart={cart} />}
@@ -225,7 +230,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen text-slate-900">
+    <div className="text-slate-900">
       {renderView()}
     </div>
   );
